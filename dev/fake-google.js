@@ -58,8 +58,9 @@ class FakeRange {
 }
 
 class FakeSheet {
-  constructor(name) {
-    Object.assign(this, { name, maxRows: 1000, cells: new Map(), formats: new Map() });
+  constructor(name, id) {
+    Object.assign(this,
+      { name, id, maxRows: 1000, cells: new Map(), formats: new Map(), widths: [] });
   }
 
   get(row, column) { return this.cells.get(`${row},${column}`) ?? ''; }
@@ -76,18 +77,29 @@ class FakeSheet {
   getMaxRows() { return this.maxRows; }
   insertRowsAfter(_, count) { this.maxRows += count; }
   getRange(...where) { return new FakeRange(this, ...where); }
+  getSheetId() { return this.id; }
   setFrozenRows() {}
+  setColumnWidth(column, width) { this.widths[column - 1] = width; }
 }
 
-export function createCompany({ now, timeZone = 'America/Cancun', quota = 100 } = {}) {
-  const sheets = new Map();
+export function createCompany({
+  now, timeZone = 'America/Cancun', quota = 100, firstTab = '',
+} = {}) {
+  // A new spreadsheet comes with one empty tab.
+  const sheets = new Map([['Hoja 1', new FakeSheet('Hoja 1', 0)]]);
+  sheets.get('Hoja 1').set(1, 1, firstTab);
   const world = { alerts: [], emails: [], dialogs: [], quota, lockIsFree: true };
 
   const spreadsheet = {
     getSheetByName: (name) => sheets.get(name) ?? null,
     insertSheet(name) {
-      sheets.set(name, new FakeSheet(name));
+      sheets.set(name, new FakeSheet(name, sheets.size + 1000));
       return sheets.get(name);
+    },
+    getSheets: () => [...sheets.values()],
+    deleteSheet(sheet) {
+      if (sheets.size === 1) throw new Error("You can't remove all the sheets in a document");
+      sheets.delete(sheet.name);
     },
     getSpreadsheetTimeZone: () => timeZone,
     setActiveSheet() {},
@@ -154,6 +166,7 @@ export function createCompany({ now, timeZone = 'America/Cancun', quota = 100 } 
     setTime(time) {
       context.now_ = () => vm.runInContext(`new Date(${JSON.stringify(time)})`, context);
     },
+    tabs: () => [...sheets.values()].map(({ name, widths }) => ({ name, widths })),
     /** All the cells with content, headers included. */
     rows(name) {
       const sheet = sheets.get(name);

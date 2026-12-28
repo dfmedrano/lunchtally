@@ -23,6 +23,15 @@ var HEADERS = {
   settings: ['Ajuste', 'Valor']
 };
 
+// In pixels. Google's default of 100 cuts off names, dates and settings.
+var WIDTHS = {
+  employees: [90, 220, 220, 150, 160, 60],
+  providers: [220, 150, 60],
+  purchases: [130, 90, 220, 180, 90, 90, 280, 130],
+  settings: [220, 460],
+  report: [90, 220, 90, 100, 160, 40, 180, 90, 100]
+};
+
 var SETTINGS = {
   company: 'Empresa',
   page: 'Página de Lunchtally',
@@ -315,12 +324,17 @@ function onOpen() {
     .addToUi();
 }
 
-/** Safe to run again: it only adds what's missing. */
+/** Safe to run again: it only adds what's missing and resets the column widths. */
 function setUp() {
   var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
   Object.keys(SHEETS).forEach(function (key) {
-    if (spreadsheet.getSheetByName(SHEETS[key])) return;
-    var sheet = spreadsheet.insertSheet(SHEETS[key]);
+    var sheet = spreadsheet.getSheetByName(SHEETS[key]);
+    if (sheet) {
+      setWidths_(sheet, WIDTHS[key]);
+      return;
+    }
+    sheet = spreadsheet.insertSheet(SHEETS[key]);
+    setWidths_(sheet, WIDTHS[key]);
     var headers = HEADERS[key];
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sheet.setFrozenRows(1);
@@ -342,6 +356,16 @@ function setUp() {
       ]);
     }
   });
+
+  // The empty tab that every new spreadsheet comes with always has the id 0.
+  spreadsheet.getSheets().forEach(function (sheet) {
+    if (sheet.getSheetId() === 0 && sheet.getLastRow() === 0) spreadsheet.deleteSheet(sheet);
+  });
+  spreadsheet.setActiveSheet(sheet_('employees'));
+}
+
+function setWidths_(sheet, widths) {
+  widths.forEach(function (width, i) { sheet.setColumnWidth(i + 1, width); });
 }
 
 function createMissingCodes() {
@@ -510,6 +534,7 @@ function writeReport_(from, to) {
   sheet.getRange(2, 9, right.length - 1, 1).setNumberFormat('$#,##0.00');
   sheet.getRange(1, 1, 1, 9).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  setWidths_(sheet, WIDTHS.report);
   spreadsheet.setActiveSheet(sheet);
 }
 

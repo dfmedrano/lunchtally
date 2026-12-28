@@ -213,8 +213,23 @@ test('missing codes are filled in, and existing ones are kept', () => {
 
 test('preparing the sheet again changes nothing', () => {
   save();
+  const tabs = company.tabs();
   company.script.setUp();
   assert.equal(purchases().length, 1);
+  assert.deepEqual(company.tabs(), tabs);
+});
+
+test('a new spreadsheet keeps only our tabs, and every column has a width', () => {
+  assert.deepEqual(company.tabs().map(({ name }) => name),
+    ['Empleados', 'Proveedores', 'Consumos', 'Ajustes']);
+  for (const { name, widths } of company.tabs()) {
+    assert.equal(widths.length, company.rows(name)[0].length, name);
+  }
+});
+
+test('the first tab stays if someone wrote in it', () => {
+  const { name } = createCompany({ firstTab: 'Notas de RH' }).tabs()[0];
+  assert.equal(name, 'Hoja 1');
 });
 
 test('names can\'t break out of the printed badges', () => {
