@@ -16,7 +16,12 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
         try {
           await phone.waitFor('Guayabulgas');
           assert.equal(await phone.run('location.href'), `${origin}/`, 'the code left the address');
-          assert.equal(await phone.run('"BarcodeDetector" in window'), !withoutReader);
+          const hasReader = await phone.run('"BarcodeDetector" in window');
+          if (withoutReader) assert.equal(hasReader, false);
+          else if (!hasReader) {
+            t.skip('Chrome has no QR reader of its own on this system');
+            return;
+          }
 
           await phone.tap('Escanear gafete');
           await phone.waitFor('Emma Rodríguez');
