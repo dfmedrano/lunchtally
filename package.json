@@ -6,7 +6,7 @@
   "description": "Cafeteria purchases, scanned from a badge and saved in the company's own Google Sheet.",
   "scripts": {
     "dev": "node dev/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test --test-timeout=60000 test/*.test.js"
   },
   "engines": { "node": ">=22" }
 }

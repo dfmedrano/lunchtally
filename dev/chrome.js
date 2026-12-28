@@ -1,7 +1,8 @@
 // A small remote control for Chrome, with a video of a QR code in place of the camera.
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
@@ -128,9 +129,11 @@ export async function openPhone({ url, camera, withoutReader = false }) {
     },
     async close() {
       const gone = new Promise((resolve) => chrome.once('exit', resolve));
-      chrome.kill();
+      // Closing it properly lets Chrome's helpers finish with the folder before it's deleted.
+      send('Browser.close').catch(() => {});
       await gone;
-      rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
+      await rm(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+        .catch(() => {}); // A leftover temporary folder isn't worth failing a test.
     },
   };
 

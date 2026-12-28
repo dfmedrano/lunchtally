@@ -7,8 +7,9 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
   () => {
     for (const withoutReader of [false, true]) {
       const name = withoutReader ? 'on phones without their own QR reader' : 'with the QR reader';
-      test(`scans a badge and saves the purchase, ${name}`, async () => {
+      test(`scans a badge and saves the purchase, ${name}`, async (t) => {
         const { server, company, origin } = await startServer();
+        t.after(() => server.close());
         const [provider] = company.script.readProviders_();
         const link = company.script.providerLink_(company.script.readSettings_(), provider);
         const phone = await openPhone({ url: link, camera: 'gafete-emma', withoutReader });
@@ -40,13 +41,13 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
           assert.deepEqual(phone.problems, []);
         } finally {
           await phone.close();
-          server.close();
         }
       });
     }
 
-    test('a lost answer never becomes a double charge', async () => {
+    test('a lost answer never becomes a double charge', async (t) => {
       const { server, company } = await startServer();
+      t.after(() => server.close());
       const [provider] = company.script.readProviders_();
       const link = company.script.providerLink_(company.script.readSettings_(), provider);
       const phone = await openPhone({ url: link, camera: 'gafete-emma' });
@@ -73,12 +74,12 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
         assert.equal(company.rows('Consumos').length - 1, 1);
       } finally {
         await phone.close();
-        server.close();
       }
     });
 
-    test('the demo works without a sheet, in English too', async () => {
+    test('the demo works without a sheet, in English too', async (t) => {
       const { server, company, origin } = await startServer();
+      t.after(() => server.close());
       const phone = await openPhone({ url: `${origin}/?lang=en#demo`, camera: 'nothing' });
       try {
         await phone.waitFor('Demo: nothing is saved');
@@ -98,12 +99,12 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
         assert.deepEqual(phone.problems, []);
       } finally {
         await phone.close();
-        server.close();
       }
     });
 
-    test('a card that points somewhere else is refused', async () => {
+    test('a card that points somewhere else is refused', async (t) => {
       const { server, origin } = await startServer();
+      t.after(() => server.close());
       const bad = encodeURIComponent('https://example.com/macros/s/abc/exec');
       const phone = await openPhone({ url: `${origin}/#s=${bad}&p=x`, camera: 'nothing' });
       try {
@@ -111,7 +112,6 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
         assert.equal(await phone.run('localStorage.length'), 0);
       } finally {
         await phone.close();
-        server.close();
       }
     });
   });
