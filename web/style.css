@@ -1,0 +1,256 @@
+/* The colors of a guava tree: dark leaves, light skin, pink flesh. */
+:root {
+  color-scheme: light;
+  --leaf: #1f5a36;
+  --skin: #e4edb0;
+  --flesh: #f27a89;
+  --ink: #1d2b20;
+  --soft: #56645a;
+  --line: #d9e0d6;
+  --alarm: #a3182f;
+  /* System fonts: the page has to open fast on a cafeteria's Wi-Fi. */
+  font-family: ui-rounded, system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body { overscroll-behavior: none; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+#app { max-width: 440px; margin: 0 auto; }
+
+.screen {
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+p { font-size: 1.0625rem; line-height: 1.4; }
+
+.hint, .number, .company { color: var(--soft); }
+.error { color: var(--alarm); font-weight: 600; }
+.error:empty { display: none; }
+
+/* Buttons */
+
+.primary, .quiet {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: 28px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.primary { background: var(--leaf); color: #fff; }
+.primary:active:not(:disabled) { background: #17452a; }
+.quiet { color: var(--leaf); }
+.quiet.sure { color: var(--alarm); }
+
+.icon { width: 48px; height: 48px; margin: -10px -12px -10px auto; font-size: 1.25rem; }
+
+.actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 24px; }
+.actions .hint { text-align: center; font-size: 0.9375rem; }
+
+.bar { display: flex; align-items: center; gap: 12px; }
+.bar h1 { font-size: 1.375rem; }
+
+/* Welcome */
+
+.welcome .guava { width: min(148px, 22dvh); margin: 5dvh 0 20px; }
+.welcome h1 { font-size: 3rem; letter-spacing: -0.03em; }
+.welcome .lead { margin-top: 8px; font-size: 1.25rem; max-width: 18em; }
+.welcome .error { margin-top: 20px; }
+
+/* Home: the guava is the button */
+
+.home { align-items: center; text-align: center; }
+.home .demo { background: var(--skin); padding: 6px 14px; border-radius: 16px; font-size: 0.9375rem; }
+.home h1 { margin-top: 20px; font-size: 2rem; }
+
+.scan {
+  position: relative;
+  width: min(80vw, 330px);
+  aspect-ratio: 1;
+  margin: auto 0;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.12s ease-out;
+}
+
+.scan:active { transform: scale(0.96); }
+.scan .guava { display: block; width: 100%; }
+
+.scan span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  width: 5.500em;
+  margin: auto;
+  font-size: 1.4375rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #3d0a14;
+}
+
+.today-link {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+}
+
+.today-link span:first-child { font-weight: 700; }
+.today-link span:nth-child(2) { color: var(--soft); }
+.today-link strong { margin-left: auto; }
+
+/* Scanner */
+
+.scanner { position: fixed; inset: 0; background: #000; color: #fff; }
+.scanner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scanner > :not(video) { position: relative; }
+.scanner .bar h1, .scanner .icon { text-shadow: 0 0 12px #000; }
+
+.frame {
+  width: min(70vw, 300px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: 5px solid var(--flesh);
+  border-radius: 36px;
+}
+
+.scanner .help {
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Demo badges */
+
+.pick { gap: 14px; }
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 28px 20px 18px;
+  text-align: left;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: linear-gradient(var(--flesh) 12px, #fff 12px) border-box;
+}
+
+.badge strong { font-size: 1.25rem; }
+.badge span { color: var(--soft); }
+
+/* Amount */
+
+.amount {
+  font-size: clamp(3rem, 17vw, 4.750rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.enter .earlier {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--skin);
+  font-size: 1rem;
+}
+
+.enter .amount { margin: auto 0 0; padding-top: 16px; text-align: right; }
+.enter .amount.empty { color: #9aa89d; }
+.enter .note { min-height: 1.500em; text-align: right; color: var(--alarm); font-weight: 600; }
+
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
+
+.keys button {
+  min-height: clamp(52px, 9dvh, 72px);
+  border-radius: 18px;
+  background: #f1f4ee;
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.keys button:active { background: var(--skin); }
+
+/* Confirm and saved */
+
+.confirm .amount, .saved .amount { margin: 24px 0 16px; }
+.confirm h1 { margin-top: 12vh; }
+.confirm p + p { margin-top: 4px; }
+.confirm .error { margin-top: 20px; }
+
+.saved { background: var(--leaf); color: #fff; }
+.saved .check { font-size: 4rem; line-height: 1; margin: 7vh 0 12px; color: var(--skin); }
+.saved .number { color: #cfe0d3; }
+.saved .primary { background: #fff; color: var(--leaf); }
+.saved .primary:active { background: var(--skin); }
+.saved .quiet, .saved .quiet.sure, .saved .error { color: #fff; }
+.saved .quiet.sure { background: var(--alarm); }
+
+/* Messages */
+
+.loading, .problem { justify-content: center; gap: 16px; }
+.loading { text-align: center; color: var(--soft); }
+.problem .bar { margin-bottom: auto; }
+.problem .bar ~ .primary { margin-top: auto; }
+
+/* Today */
+
+.today .list { flex: 1; padding: 20px 0; }
+.today .total { display: flex; font-size: 1.25rem; padding-bottom: 14px; }
+.today .total strong { margin-left: auto; }
+.today ul { list-style: none; padding: 0; }
+
+.today li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.today li div { flex: 1; min-width: 0; }
+.today li div strong { display: block; overflow-wrap: anywhere; }
+.today li div span { color: var(--soft); }
+.today li .quiet { width: auto; min-height: 48px; padding: 8px 0 8px 12px; font-size: 1rem; }
+
+/* On a computer, the saved screen's green stays inside the phone-sized column. */
+@media (min-width: 600px) {
+  :root { background: #eef2ea; }
+  #app { background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan { transition: none; }
+}
