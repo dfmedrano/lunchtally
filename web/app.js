@@ -131,7 +131,8 @@ function showHome() {
   const total = h('strong', {}, '');
   const id = show('home',
     session.demo && h('p', { class: 'demo' }, text.demo),
-    h('h1', {}, info.provider),
+    h('h1', {}, 'Lunchtally'),
+    h('p', { class: 'provider' }, info.provider),
     info.company && h('p', { class: 'company' }, info.company),
     h('button', { type: 'button', class: 'scan', onclick: scanBadge },
       guava(), h('span', {}, text.scanBadge)),

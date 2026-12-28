@@ -21,7 +21,7 @@ export function createSampleCompany(origin) {
     ['46500058', 'Emma Rodríguez', 'emma@example.com', 'gafete-emma', true, false],
     ['46500071', 'Luis Canul', 'luis@example.com', 'gafete-luis', false, false],
   ]);
-  company.fill('Proveedores', [['Guayabulgas', 'tarjeta-guayabulgas', false]]);
+  company.fill('Proveedores', [['Chef Sergio', 'tarjeta-sergio', false]]);
   company.fill('Ajustes', [
     ['Empresa', 'Empresa de Prueba'],
     ['Página de Lunchtally', `${origin}/`],

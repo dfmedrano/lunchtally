@@ -14,7 +14,7 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
         const link = company.script.providerLink_(company.script.readSettings_(), provider);
         const phone = await openPhone({ url: link, camera: 'gafete-emma', withoutReader });
         try {
-          await phone.waitFor('Guayabulgas');
+          await phone.waitFor('Chef Sergio');
           assert.equal(await phone.run('location.href'), `${origin}/`, 'the code left the address');
           const hasReader = await phone.run('"BarcodeDetector" in window');
           if (withoutReader) assert.equal(hasReader, false);
@@ -34,7 +34,7 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
 
           const row = company.rows('Consumos')[1];
           assert.deepEqual(row.slice(1, 6),
-            ['46500058', 'Emma Rodríguez', 'Guayabulgas', 45, 'Registrado']);
+            ['46500058', 'Emma Rodríguez', 'Chef Sergio', 45, 'Registrado']);
 
           await phone.tap('Cancelar este consumo');
           await phone.tap('Sí, cancelar');
@@ -57,7 +57,7 @@ describe('the provider\'s page', { skip: !CHROME && 'Chrome isn\'t installed', c
       const link = company.script.providerLink_(company.script.readSettings_(), provider);
       const phone = await openPhone({ url: link, camera: 'gafete-emma' });
       try {
-        await phone.waitFor('Guayabulgas');
+        await phone.waitFor('Chef Sergio');
         await phone.tap('Escanear gafete');
         await phone.waitFor('Emma Rodríguez');
         await phone.tap('5');

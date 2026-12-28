@@ -53,7 +53,7 @@ function demoService() {
   ];
   const wait = (answer) => new Promise((resolve) => setTimeout(resolve, 250, answer));
   return {
-    provider: () => wait({ provider: 'Guayabulgas', company: '', maxCents: 50000 }),
+    provider: () => wait({ provider: 'Chef Sergio', company: '', maxCents: 50000 }),
     employee(badge) {
       const { number, name } = demoEmployees.find((employee) => employee.badge === badge);
       return wait({
